@@ -1,6 +1,6 @@
 {
   "name": "hamburger-react",
-  "version": "2.5.0",
+  "version": "2.5.2",
   "description": "Animated hamburger menu icons for React.js weighs only 1.5 KB.",
   "homepage": "https://hamburger-react.netlify.app",
   "repository": "https://github.com/cyntler/hamburger-react",
@@ -80,6 +80,6 @@
     "typescript": "^5.3.3"
   },
   "peerDependencies": {
-    "react": "^16.8 || ^17 || ^18"
+    "react": "^16.8 || ^17 || ^18 || ^19"
   }
 }

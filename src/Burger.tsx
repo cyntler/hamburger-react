@@ -1,4 +1,4 @@
-import { CSSProperties, FunctionComponent, useState } from 'react';
+import { CSSProperties, FunctionComponent, useEffect, useState } from 'react';
 import { BurgerProps } from './';
 
 const AREA = 48;
@@ -18,8 +18,15 @@ export const Burger: FunctionComponent<BurgerProps> = ({
   size = 32,
   toggle,
   toggled,
+  disabled = false,
+  animateOnMount = false,
 }) => {
   const [toggledInternal, toggleInternal] = useState(false);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const width = Math.max(12, Math.min(AREA, size));
   const room = Math.round((AREA - width) / 2);
@@ -39,20 +46,20 @@ export const Burger: FunctionComponent<BurgerProps> = ({
       ? distance === 'lg'
         ? 4.0425
         : distance === 'sm'
-        ? 5.1625
-        : 4.6325
+          ? 5.1625
+          : 4.6325
       : distance === 'lg'
-      ? 6.7875
-      : distance === 'sm'
-      ? 8.4875
-      : 7.6675;
+        ? 6.7875
+        : distance === 'sm'
+          ? 8.4875
+          : 7.6675;
   const deviation =
     (barHeightRaw - barHeight + (marginRaw - margin)) / (lines === 3 ? 1 : 2);
   const move = parseFloat((width / translate - deviation / (4 / 3)).toFixed(2));
   const time = Math.max(0, duration);
 
   const burgerStyles: CSSProperties = {
-    cursor: 'pointer',
+    cursor: disabled ? 'not-allowed' : 'pointer',
     height: `${AREA}px`,
     position: 'relative',
     transition: `${time}s ${easing}`,
@@ -77,7 +84,13 @@ export const Burger: FunctionComponent<BurgerProps> = ({
   }
 
   const toggleFunction = toggle || toggleInternal;
-  const isToggled = toggled !== undefined ? toggled : toggledInternal;
+
+  const getIsToggled = () => {
+    const isToggled = toggled !== undefined ? toggled : toggledInternal;
+    return animateOnMount && !mounted ? !isToggled : isToggled;
+  };
+
+  const isToggled = getIsToggled();
 
   const handler = () => {
     toggleFunction(!isToggled);
