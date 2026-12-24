@@ -10,5 +10,5 @@
     "target": "ESNext",
     "types": ["vitest/globals"]
   },
-  "include": ["src", "tests", "vite.config.mts", "vitest.setup.ts"]
+  "include": ["src", "tests", "vite.config.ts", "vitest.setup.ts"]
 }

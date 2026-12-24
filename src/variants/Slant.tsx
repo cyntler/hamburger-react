@@ -1,6 +1,6 @@
-import { Burger } from '../Burger';
+import { Burger } from '../Burger.js';
 import React, { FunctionComponent } from 'react';
-import { CommonBurgerProps } from '..';
+import { CommonBurgerProps } from '../types.js';
 
 export const Slant = ((props) => (
   <Burger

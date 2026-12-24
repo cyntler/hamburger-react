@@ -1,6 +1,6 @@
-import { Burger } from '../Burger';
+import { Burger } from '../Burger.js';
 import React from 'react';
-import { BurgerVariantComponent } from '..';
+import { BurgerVariantComponent } from '../types.js';
 
 export const Twirl: BurgerVariantComponent = (props) => (
   <Burger

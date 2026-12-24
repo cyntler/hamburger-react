@@ -21,19 +21,8 @@ export default defineConfig({
   build: {
     target: 'es2018',
     minify: false,
-    lib: { entry: 'src/index.ts' },
-    rolldownOptions: {
-      external: ['react'],
-      output: [
-        { format: 'es', dir: 'dist-esm', entryFileNames: 'index.js' },
-        {
-          format: 'cjs',
-          dir: 'dist-cjs',
-          entryFileNames: 'index.js',
-          exports: 'named',
-        },
-      ],
-    },
+    lib: { entry: 'src/index.ts', formats: ['es'], fileName: 'index' },
+    rolldownOptions: { external: ['react'] },
   },
   test: {
     environment: 'jsdom',

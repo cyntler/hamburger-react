@@ -19,9 +19,7 @@
     }
   ],
   "files": [
-    "dist-cjs",
-    "dist-esm",
-    "dist-types"
+    "dist"
   ],
   "keywords": [
     "hamburger",
@@ -42,12 +40,18 @@
     "transition",
     "transitions"
   ],
-  "main": "dist-cjs/index.js",
-  "module": "dist-esm/index.js",
-  "types": "dist-types/index.d.ts",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "sideEffects": false,
   "scripts": {
-    "prebuild": "rimraf --glob 'dist-*'",
     "build": "vite build && tsc -p tsconfig.build.json",
     "prepublishOnly": "npm test && npm run build",
     "test": "vitest run",
@@ -66,7 +70,6 @@
     "prettier": "^3.10.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "rimraf": "^6.1.6",
     "typescript": "^7.1.2",
     "vite": "^8.4.6",
     "vitest": "^5.1.2"

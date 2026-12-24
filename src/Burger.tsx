@@ -1,5 +1,7 @@
-import { CSSProperties, FunctionComponent, useEffect, useState } from 'react';
-import { BurgerProps } from './';
+// Node.js can't detect the named exports of older React versions, so use the
+// default export for the hooks.
+import React, { CSSProperties, FunctionComponent } from 'react';
+import { BurgerProps } from './types.js';
 
 const AREA = 48;
 
@@ -21,10 +23,10 @@ export const Burger: FunctionComponent<BurgerProps> = ({
   disabled = false,
   animateOnMount = false,
 }) => {
-  const [toggledInternal, toggleInternal] = useState(false);
-  const [mounted, setMounted] = useState(false);
+  const [toggledInternal, toggleInternal] = React.useState(false);
+  const [mounted, setMounted] = React.useState(false);
 
-  useEffect(() => {
+  React.useEffect(() => {
     setMounted(true);
   }, []);
 
