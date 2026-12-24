@@ -225,6 +225,43 @@ import Property from "./Property.astro";
       >{'" />'}
     </div>
   </Example>
+  <Example>
+    <Property name="disabled" initial="false" type="boolean" slot="property" />
+    <Hamburger
+      label="Hamburger icon"
+      client:load
+      slot="example"
+      disabled
+      size={32}
+    />
+    Specifies if the hamburger should be disabled.
+    <div slot="code">
+      {"<"}<span class="text-yellow-400">Hamburger</span>
+      <span class="text-purple-300">disabled</span>
+      {" />"}
+    </div>
+  </Example>
+  <Example>
+    <Property
+      name="animateOnMount"
+      initial="false"
+      type="boolean"
+      slot="property"
+    />
+    <Hamburger
+      label="Hamburger icon"
+      client:load
+      slot="example"
+      animateOnMount
+      size={32}
+    />
+    Specifies if the hamburger should run its animation when mounted.
+    <div slot="code">
+      {"<"}<span class="text-yellow-400">Hamburger</span>
+      <span class="text-purple-300">animateOnMount</span>
+      {" />"}
+    </div>
+  </Example>
   <Example last>
     <Property
       name="hideOutline"
