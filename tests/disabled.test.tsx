@@ -7,7 +7,7 @@ const { default: Hamburger, ...named } = variants;
 it.each(Object.entries(named))(
   `ignores click and enter when %s is disabled`,
   (name, Variant) => {
-    const onToggle = jest.fn();
+    const onToggle = vi.fn();
     render(<Variant disabled onToggle={onToggle} />);
     const burger = screen.getByTestId(name.toLowerCase());
 
@@ -21,7 +21,7 @@ it.each(Object.entries(named))(
 );
 
 it(`is enabled by default`, () => {
-  const onToggle = jest.fn();
+  const onToggle = vi.fn();
   render(<Hamburger onToggle={onToggle} />);
 
   fireEvent.click(screen.getByTestId('tilt'));

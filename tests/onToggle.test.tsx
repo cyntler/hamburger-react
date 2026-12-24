@@ -3,7 +3,7 @@ import Hamburger from '../src';
 import { fireEvent, render, screen } from '@testing-library/react';
 
 it(`fires the callback with correct arguments`, () => {
-  const onToggle = jest.fn();
+  const onToggle = vi.fn();
   render(<Hamburger onToggle={onToggle} />);
 
   fireEvent.click(screen.getByTestId('tilt'));
@@ -14,8 +14,8 @@ it(`fires the callback with correct arguments`, () => {
 });
 
 it(`fires when state value and action are provided`, () => {
-  const onToggle = jest.fn();
-  render(<Hamburger toggled={true} toggle={jest.fn()} onToggle={onToggle} />);
+  const onToggle = vi.fn();
+  render(<Hamburger toggled={true} toggle={vi.fn()} onToggle={onToggle} />);
 
   fireEvent.click(screen.getByTestId('tilt'));
   expect(onToggle).toHaveBeenCalledWith(false);
