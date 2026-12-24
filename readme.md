@@ -1,6 +1,9 @@
 <p>‌</p>
 <p align="center">
-  <img alt="Preview" src="docs/public/preview-no-bg.gif" height="96" width="640">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/public/preview-dark.gif">
+    <img alt="Preview" src="docs/public/preview.gif" height="96" width="640">
+  </picture>
 </p>
 <p>‌</p>
 <p align="center">
