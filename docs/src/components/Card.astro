@@ -10,7 +10,7 @@
   </h2>
   <div class="flex w-full items-center flex-col md:flex-row">
     <div
-      class="flex md:flex-col mb-2 md:mb-0 items-center md:border-r-2 md:border-gray-700 md:pr-8 md:mr-8 lg:pr-12 lg:mr-12 flex-shrink-0"
+      class="flex md:flex-col mb-2 md:mb-0 items-center md:border-r-2 md:border-gray-700 md:pr-8 md:mr-8 lg:pr-12 lg:mr-12 shrink-0"
     >
       <h3
         class="leading-snug text-gray-500 order-1 md:order-none ml-4 md:ml-0 font-semibold md:mb-2 text-sm"
@@ -20,13 +20,13 @@
       <slot name="left" />
     </div>
     <code
-      class="text-blue-300 flex-grow text-center text-center text-xs px-4 sm:px-6 py-4 rounded bg-indigo-800 shadow-inner"
+      class="text-blue-300 grow text-center text-center text-xs px-4 sm:px-6 py-4 rounded-sm bg-indigo-800 shadow-inner"
     >
       <slot />
     </code>
     {
       Astro.slots.has("right") && (
-        <div class="hidden md:flex md:flex-col items-center md:border-l-2 md:border-gray-700 md:pl-8 md:ml-8 lg:pl-12 lg:ml-12 flex-shrink-0">
+        <div class="hidden md:flex md:flex-col items-center md:border-l-2 md:border-gray-700 md:pl-8 md:ml-8 lg:pl-12 lg:ml-12 shrink-0">
           <h3 class="leading-snug text-gray-500 font-semibold md:mb-2 text-sm">
             Direction: left
           </h3>
