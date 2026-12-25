@@ -1,0 +1,31 @@
+---
+import Heading from "./Heading.astro";
+---
+
+<div class="max-w-xl">
+  <div class="text-center"><Heading title="Migrating from v2 to v3" /></div>
+  <ul class="list-disc pl-6 sm:text-lg leading-loose">
+    <li class="mb-4">
+      The <span class="bg-gray-800 px-2 py-1 rounded-sm">Divide</span> icon has been
+      removed. Use one of the other icons instead.
+    </li>
+    <li class="mb-4">
+      The package only ships ES modules. Bundlers such as Vite, webpack and
+      Next.js need no changes. Loading it with <span
+        class="bg-gray-800 px-2 py-1 rounded-sm">require()</span
+      > needs Node.js 20.19, 22.12 or newer. Jest in CommonJS mode has to transform
+      the package (see <span class="bg-gray-800 px-2 py-1 rounded-sm break-all"
+        >transformIgnorePatterns</span
+      >).
+    </li>
+    <li>
+      Files can no longer be imported from <span
+        class="bg-gray-800 px-2 py-1 rounded-sm">dist-cjs</span
+      > or <span class="bg-gray-800 px-2 py-1 rounded-sm">dist-esm</span>. Import
+      everything from <span
+        class="bg-gray-800 px-2 py-1 rounded-sm whitespace-nowrap"
+        >hamburger-react</span
+      >.
+    </li>
+  </ul>
+</div>

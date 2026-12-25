@@ -6,7 +6,9 @@ import Header from "../components/Header.astro";
 import Information from "../components/Information.astro";
 import Installation from "../components/Installation.astro";
 import Layout from "../components/Layout.astro";
+import Migration from "../components/Migration.astro";
 import Properties from "../components/Properties.astro";
+import Usage from "../components/Usage.astro";
 import Version from "../components/Version.astro";
 import Wrap from "../components/Wrap.astro";
 ---
@@ -28,6 +30,11 @@ import Wrap from "../components/Wrap.astro";
       <Installation />
     </Wrap>
   </div>
+  <div id="usage" class="mb-16 sm:mb-20 lg:mb-24">
+    <Wrap>
+      <Usage />
+    </Wrap>
+  </div>
   <div
     id="properties"
     class="pt-12 sm:pt-16 lg:pt-20 pb-16 sm:pb-20 lg:pb-24 mb-12 sm:mb-16 lg:mb-20 bg-gray-800"
@@ -39,6 +46,11 @@ import Wrap from "../components/Wrap.astro";
   <div class="mb-16 sm:mb-20 lg:mb-24">
     <Wrap>
       <Accessibility />
+    </Wrap>
+  </div>
+  <div id="migration" class="mb-16 sm:mb-20 lg:mb-24">
+    <Wrap>
+      <Migration />
     </Wrap>
   </div>
   <div class="pt-10 sm:pt-16 lg:pt-20 pb-16 sm:pb-20 lg:pb-24 bg-gray-800">
