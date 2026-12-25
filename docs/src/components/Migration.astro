@@ -10,6 +10,15 @@ import Heading from "./Heading.astro";
       removed. Use one of the other icons instead.
     </li>
     <li class="mb-4">
+      The icons are now rendered as a <span
+        class="bg-gray-800 px-2 py-1 rounded-sm">{"<button>"}</span
+      > instead of a <span
+        class="bg-gray-800 px-2 py-1 rounded-sm whitespace-nowrap"
+        >{'<div role="button">'}</span
+      >. Check your styles if they target all buttons, and don't place an icon
+      inside another button.
+    </li>
+    <li class="mb-4">
       The browser's focus style is now visible by default, so that keyboard
       users can see which element is focused. Use <span
         class="bg-gray-800 px-2 py-1 rounded-sm">hideOutline</span

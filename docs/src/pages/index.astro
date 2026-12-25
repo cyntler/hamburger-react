@@ -14,53 +14,55 @@ import Wrap from "../components/Wrap.astro";
 ---
 
 <Layout>
-  <Version />
-  <div class="mt-8 sm:mt-12 lg:mt-16 mb-12 sm:mb-16 lg:mb-20">
+  <header class="mt-8 sm:mt-12 lg:mt-16 mb-12 sm:mb-16 lg:mb-20">
+    <Version />
     <Wrap wide>
       <Header />
     </Wrap>
-  </div>
-  <div class="mb-16 sm:mb-20 lg:mb-24">
-    <Wrap>
-      <Cards />
-    </Wrap>
-  </div>
-  <div id="installation" class="mb-16 sm:mb-20 lg:mb-24">
-    <Wrap>
-      <Installation />
-    </Wrap>
-  </div>
-  <div id="usage" class="mb-16 sm:mb-20 lg:mb-24">
-    <Wrap>
-      <Usage />
-    </Wrap>
-  </div>
-  <div
-    id="properties"
-    class="pt-12 sm:pt-16 lg:pt-20 pb-16 sm:pb-20 lg:pb-24 mb-12 sm:mb-16 lg:mb-20 bg-gray-800"
-  >
-    <Wrap>
-      <Properties />
-    </Wrap>
-  </div>
-  <div class="mb-16 sm:mb-20 lg:mb-24">
-    <Wrap>
-      <Accessibility />
-    </Wrap>
-  </div>
-  <div id="migration" class="mb-16 sm:mb-20 lg:mb-24">
-    <Wrap>
-      <Migration />
-    </Wrap>
-  </div>
-  <div class="pt-10 sm:pt-16 lg:pt-20 pb-16 sm:pb-20 lg:pb-24 bg-gray-800">
-    <Wrap>
-      <Information />
-    </Wrap>
-  </div>
-  <div class="pt-8 lg:pt-12 pb-12 lg:pb-16 bg-gray-700">
+  </header>
+  <main>
+    <div class="mb-16 sm:mb-20 lg:mb-24">
+      <Wrap>
+        <Cards />
+      </Wrap>
+    </div>
+    <div id="installation" class="mb-16 sm:mb-20 lg:mb-24">
+      <Wrap>
+        <Installation />
+      </Wrap>
+    </div>
+    <div id="usage" class="mb-16 sm:mb-20 lg:mb-24">
+      <Wrap>
+        <Usage />
+      </Wrap>
+    </div>
+    <div
+      id="properties"
+      class="pt-12 sm:pt-16 lg:pt-20 pb-16 sm:pb-20 lg:pb-24 mb-12 sm:mb-16 lg:mb-20 bg-gray-800"
+    >
+      <Wrap>
+        <Properties />
+      </Wrap>
+    </div>
+    <div class="mb-16 sm:mb-20 lg:mb-24">
+      <Wrap>
+        <Accessibility />
+      </Wrap>
+    </div>
+    <div id="migration" class="mb-16 sm:mb-20 lg:mb-24">
+      <Wrap>
+        <Migration />
+      </Wrap>
+    </div>
+    <div class="pt-10 sm:pt-16 lg:pt-20 pb-16 sm:pb-20 lg:pb-24 bg-gray-800">
+      <Wrap>
+        <Information />
+      </Wrap>
+    </div>
+  </main>
+  <footer class="pt-8 lg:pt-12 pb-12 lg:pb-16 bg-gray-700">
     <Wrap>
       <Footer />
     </Wrap>
-  </div>
+  </footer>
 </Layout>
