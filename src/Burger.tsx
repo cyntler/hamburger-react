@@ -11,7 +11,7 @@ export const Burger: FunctionComponent<BurgerProps> = ({
   distance = 'md',
   duration = 0.4,
   easing = 'cubic-bezier(0, 0, 0, 1)',
-  hideOutline = true,
+  hideOutline = false,
   label,
   lines = 3,
   onToggle,

@@ -261,7 +261,7 @@ import Property from "./Property.astro";
   <Example last>
     <Property
       name="hideOutline"
-      initial="true"
+      initial="false"
       type="boolean"
       slot="property"
     />
@@ -269,15 +269,14 @@ import Property from "./Property.astro";
       label="Hamburger icon"
       client:load
       slot="example"
-      hideOutline={false}
+      hideOutline
       size={30}
     />
-    Hides the default browser focus style.
+    Hides the default browser focus style. Only use this if you provide your own, because keyboard users need to see which element is focused.
     <div slot="code">
       {"<"}<span class="text-yellow-400">Hamburger</span>
-      <span class="text-purple-300">hideOutline</span>={"{"}<span
-        class="text-green-400">false</span
-      >{"} />"}
+      <span class="text-purple-300">hideOutline</span>
+      {" />"}
     </div>
   </Example>
 </div>

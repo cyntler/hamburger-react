@@ -18,7 +18,7 @@ export interface CommonBurgerProps {
   duration?: number;
   /** A valid `transition-timing-function` CSS value, for example 'ease-out'. */
   easing?: string;
-  /** Hides the default browser focus style. */
+  /** Hides the default browser focus style. Only use this if you provide your own. */
   hideOutline?: boolean;
   /** An ARIA label to improve accessibility. */
   label?: string;
