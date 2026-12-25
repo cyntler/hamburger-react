@@ -1,10 +1,10 @@
 name: Release
 
-# Publishing a GitHub release stages the package on npm with trusted publishing.
+# Pushing a version tag stages the package on npm with trusted publishing.
 # A maintainer then has to approve it on npmjs.com.
 on:
-  release:
-    types: [published]
+  push:
+    tags: ['v*']
 
 permissions:
   contents: read
@@ -28,7 +28,7 @@ jobs:
       - name: Check that the tag matches the package version
         run: test "$TAG" = "v$(node -p "require('./package.json').version")"
         env:
-          TAG: ${{ github.event.release.tag_name }}
+          TAG: ${{ github.ref_name }}
       - run: npm ci
       - run: npm test
       - run: npm run build
