@@ -1,15 +1,15 @@
 <script>
-  function scroll(to) {
+  function scroll(to: string) {
     document.getElementById(to)?.scrollIntoView({ behavior: "smooth" });
   }
 
-  document.querySelectorAll("[data-scroll-to]").forEach((node) => {
-    const to = node.dataset.scrollTo;
+  document.querySelectorAll<HTMLElement>("[data-scroll-to]").forEach((node) => {
+    const to = node.dataset.scrollTo!;
 
     node.addEventListener("click", () => scroll(to));
 
     node.addEventListener("keyup", (event) => {
-      if (event.key !== "Enter" && event.keyCode !== 13) return;
+      if (event.key !== "Enter") return;
       scroll(to);
     });
   });
@@ -23,7 +23,7 @@
     Astro.props.xlOnly && "hidden xl:block",
   ]}
   role="button"
-  tabIndex={0}
+  tabindex="0"
 >
   {Astro.props.label}
 </div>
