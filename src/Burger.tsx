@@ -1,9 +1,17 @@
 // Node.js can't detect the named exports of older React versions, so use the
 // default export for the hooks.
-import React, { CSSProperties, FunctionComponent, HTMLAttributes } from 'react';
-import { BurgerProps } from './types.js';
+import React, { CSSProperties, FunctionComponent } from 'react';
+import { BurgerProps, RenderOptions } from './types.js';
+import { useReducedMotion } from './useReducedMotion.js';
 
 const AREA = 48;
+
+const wrapStyles: CSSProperties = {
+  left: 0,
+  position: 'absolute',
+  top: 0,
+  width: '100%',
+};
 
 export const Burger: FunctionComponent<BurgerProps> = ({
   color = 'currentColor',
@@ -22,9 +30,15 @@ export const Burger: FunctionComponent<BurgerProps> = ({
   toggled,
   disabled = false,
   animateOnMount = false,
+  buttonRef,
+  className,
+  onClick,
+  style,
+  ...rest
 }) => {
   const [toggledInternal, toggleInternal] = React.useState(false);
   const [mounted, setMounted] = React.useState(false);
+  const reducedMotion = useReducedMotion();
 
   React.useEffect(() => {
     setMounted(true);
@@ -58,15 +72,26 @@ export const Burger: FunctionComponent<BurgerProps> = ({
   const deviation =
     (barHeightRaw - barHeight + (marginRaw - margin)) / (lines === 3 ? 1 : 2);
   const move = parseFloat((width / translate - deviation / (4 / 3)).toFixed(2));
-  const time = Math.max(0, duration);
+  const time = reducedMotion ? 0 : Math.max(0, duration);
 
   const burgerStyles: CSSProperties = {
+    WebkitTapHighlightColor: 'transparent',
+    appearance: 'none',
+    background: 'none',
+    border: 0,
+    boxSizing: 'border-box',
+    color: 'inherit',
     cursor: disabled ? 'not-allowed' : 'pointer',
+    display: 'block',
     height: `${AREA}px`,
+    margin: 0,
+    padding: 0,
     position: 'relative',
     transition: `${time}s ${easing}`,
     userSelect: 'none',
     width: `${AREA}px`,
+    ...(hideOutline && { outline: 'none' }),
+    ...style,
   };
 
   const barStyles: CSSProperties = {
@@ -76,10 +101,6 @@ export const Burger: FunctionComponent<BurgerProps> = ({
     position: 'absolute',
     width: `${width}px`,
   };
-
-  if (hideOutline) {
-    burgerStyles['outline'] = 'none';
-  }
 
   if (rounded) {
     barStyles['borderRadius'] = '9em';
@@ -94,32 +115,24 @@ export const Burger: FunctionComponent<BurgerProps> = ({
 
   const isToggled = getIsToggled();
 
-  const handler = () => {
-    toggleFunction(!isToggled);
-
-    if (typeof onToggle === 'function') onToggle(!isToggled);
-  };
-
-  const buttonProps: HTMLAttributes<HTMLElement> = {
-    className: 'hamburger-react',
-    'aria-disabled': disabled || undefined,
-    'aria-expanded': isToggled,
+  const buttonProps: RenderOptions['buttonProps'] = {
+    type: 'button',
     'aria-label': label,
-    role: 'button',
-    style: burgerStyles,
-    tabIndex: 0,
-  };
+    ...rest,
+    'aria-expanded': isToggled,
+    className: `hamburger-react${className ? ` ${className}` : ''}`,
+    disabled,
+    onClick: (event) => {
+      if (onClick) onClick(event);
+      if (event.defaultPrevented) return;
 
-  if (!disabled) {
-    buttonProps.onClick = handler;
-    buttonProps.onKeyDown = (e) => {
-      // Prevent the page from scrolling, like a native button does.
-      if (e.key === ' ') e.preventDefault();
-    };
-    buttonProps.onKeyUp = (e) => {
-      if (e.key === 'Enter' || e.key === ' ') handler();
-    };
-  }
+      toggleFunction(!isToggled);
+
+      if (typeof onToggle === 'function') onToggle(!isToggled);
+    },
+    ref: buttonRef,
+    style: burgerStyles,
+  };
 
   return render({
     barHeight,
@@ -134,5 +147,6 @@ export const Burger: FunctionComponent<BurgerProps> = ({
     time,
     topOffset,
     width,
+    wrapStyles,
   });
 };

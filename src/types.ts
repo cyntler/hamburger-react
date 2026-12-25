@@ -1,13 +1,21 @@
 import {
+  ButtonHTMLAttributes,
   CSSProperties,
   Dispatch,
-  SetStateAction,
+  ForwardRefExoticComponent,
   ReactNode,
-  FunctionComponent,
-  HTMLAttributes,
+  Ref,
+  RefAttributes,
+  SetStateAction,
 } from 'react';
 
-export interface CommonBurgerProps {
+type ButtonProps = Omit<
+  ButtonHTMLAttributes<HTMLButtonElement>,
+  'children' | 'color' | 'onToggle'
+>;
+
+/** Other props, such as `id` or `aria-controls`, are passed to the button. */
+export interface CommonBurgerProps extends ButtonProps {
   /** The color of the icon bars, accepts any CSS-parsable argument. */
   color?: string;
   /** The animation direction of the icon, left or right. */
@@ -43,7 +51,8 @@ export interface RenderOptions {
   barStyles: CSSProperties;
   burgerStyles: CSSProperties;
   /** The attributes and event handlers of the element that acts as the button. */
-  buttonProps: HTMLAttributes<HTMLElement>;
+  buttonProps: ButtonHTMLAttributes<HTMLButtonElement> &
+    RefAttributes<HTMLButtonElement>;
   isLeft: boolean;
   isToggled: boolean;
   margin: number;
@@ -52,11 +61,16 @@ export interface RenderOptions {
   easing: string;
   topOffset: number;
   width: number;
+  /** The styles of an element that wraps a bar. */
+  wrapStyles: CSSProperties;
 }
 
 export interface BurgerProps extends CommonBurgerProps {
   render: (o: RenderOptions) => ReactNode;
   lines?: number;
+  buttonRef?: Ref<HTMLButtonElement>;
 }
 
-export type BurgerVariantComponent = FunctionComponent<CommonBurgerProps>;
+export type BurgerVariantComponent = ForwardRefExoticComponent<
+  CommonBurgerProps & RefAttributes<HTMLButtonElement>
+>;

@@ -1,51 +1,56 @@
 import { Burger } from '../Burger.js';
-import React, { FunctionComponent } from 'react';
-import { CommonBurgerProps } from '../types.js';
+import React from 'react';
+import { BurgerVariantComponent } from '../types.js';
 
-export const Fade = ((props) => (
-  <Burger
-    {...props}
-    render={(o) => (
-      <div {...o.buttonProps} data-testid="fade">
-        <div
-          style={{
-            ...o.barStyles,
-            top: `${o.topOffset}px`,
-            transition: `${o.time}s ${o.easing}`,
-            transform: `${
-              o.isToggled
-                ? `rotate(${45 * (o.isLeft ? -1 : 1)}deg) translate(${
-                    o.move * (o.isLeft ? -1 : 1)
-                  }px, ${o.move}px)`
-                : 'none'
-            }`,
-          }}
-        />
+export const Fade: BurgerVariantComponent = /* @__PURE__ */ React.forwardRef(
+  function Fade(props, ref) {
+    return (
+      <Burger
+        {...props}
+        buttonRef={ref}
+        render={(o) => (
+          <button {...o.buttonProps} data-testid="fade">
+            <span
+              style={{
+                ...o.barStyles,
+                top: `${o.topOffset}px`,
+                transition: `${o.time}s ${o.easing}`,
+                transform: `${
+                  o.isToggled
+                    ? `rotate(${45 * (o.isLeft ? -1 : 1)}deg) translate(${
+                        o.move * (o.isLeft ? -1 : 1)
+                      }px, ${o.move}px)`
+                    : 'none'
+                }`,
+              }}
+            />
 
-        <div
-          style={{
-            ...o.barStyles,
-            top: `${o.topOffset + o.barHeight + o.margin}px`,
-            transition: `${o.time}s ${o.easing}`,
-            opacity: `${o.isToggled ? '0' : '1'}`,
-          }}
-        />
+            <span
+              style={{
+                ...o.barStyles,
+                top: `${o.topOffset + o.barHeight + o.margin}px`,
+                transition: `${o.time}s ${o.easing}`,
+                opacity: `${o.isToggled ? '0' : '1'}`,
+              }}
+            />
 
-        <div
-          style={{
-            ...o.barStyles,
-            top: `${o.topOffset + o.barHeight * 2 + o.margin * 2}px`,
-            transition: `${o.time}s ${o.easing}`,
-            transform: `${
-              o.isToggled
-                ? `rotate(${45 * (o.isLeft ? 1 : -1)}deg) translate(${
-                    o.move * (o.isLeft ? -1 : 1)
-                  }px, ${o.move * -1}px)`
-                : 'none'
-            }`,
-          }}
-        />
-      </div>
-    )}
-  />
-)) as FunctionComponent<CommonBurgerProps>;
+            <span
+              style={{
+                ...o.barStyles,
+                top: `${o.topOffset + o.barHeight * 2 + o.margin * 2}px`,
+                transition: `${o.time}s ${o.easing}`,
+                transform: `${
+                  o.isToggled
+                    ? `rotate(${45 * (o.isLeft ? 1 : -1)}deg) translate(${
+                        o.move * (o.isLeft ? -1 : 1)
+                      }px, ${o.move * -1}px)`
+                    : 'none'
+                }`,
+              }}
+            />
+          </button>
+        )}
+      />
+    );
+  },
+);

@@ -1,26 +1,20 @@
 import React from 'react';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import Hamburger from '../src';
 
-it(`animates on click, enter and space`, () => {
+it(`animates on click, enter and space`, async () => {
+  const user = userEvent.setup();
   render(<Hamburger />);
-  expect(screen.getByTestId('bar-two')).toHaveStyle({ transform: 'none' });
+  const bar = screen.getByTestId('bar-two');
+  expect(bar).toHaveStyle({ transform: 'none' });
 
-  fireEvent.click(screen.getByTestId('tilt'));
-  expect(screen.getByTestId('bar-two')).toHaveStyle({ transform: 'scaleX(0)' });
+  await user.click(screen.getByRole('button'));
+  expect(bar).toHaveStyle({ transform: 'scaleX(0)' });
 
-  fireEvent.keyUp(screen.getByTestId('tilt'), { key: 'Enter' });
-  expect(screen.getByTestId('bar-two')).toHaveStyle({ transform: 'none' });
+  await user.keyboard('{Enter}');
+  expect(bar).toHaveStyle({ transform: 'none' });
 
-  fireEvent.keyUp(screen.getByTestId('tilt'), { key: ' ' });
-  expect(screen.getByTestId('bar-two')).toHaveStyle({ transform: 'scaleX(0)' });
-});
-
-it(`doesn't scroll the page when pressing space`, () => {
-  render(<Hamburger />);
-  const burger = screen.getByTestId('tilt');
-
-  // `fireEvent` returns `false` when the default action is prevented.
-  expect(fireEvent.keyDown(burger, { key: ' ' })).toBe(false);
-  expect(fireEvent.keyDown(burger, { key: 'Tab' })).toBe(true);
+  await user.keyboard(' ');
+  expect(bar).toHaveStyle({ transform: 'scaleX(0)' });
 });
