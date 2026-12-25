@@ -1,7 +1,7 @@
 {
   "name": "hamburger-react",
   "version": "3.0.0",
-  "description": "Animated hamburger menu icons for React.js weighs only 1.5 KB.",
+  "description": "Animated hamburger menu icons for React, only 1.2 KB.",
   "homepage": "https://hamburger-react.netlify.app",
   "repository": "https://github.com/cyntler/hamburger-react",
   "bugs": "https://github.com/cyntler/hamburger-react/issues",

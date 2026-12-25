@@ -21,7 +21,7 @@ npm install hamburger-react
 
 ## Size
 
-When using one hamburger, ~1.5 KB will be added to your bundle (min + gzip).
+When using one hamburger, ~1.2 KB will be added to your bundle (min + gzip, measured with v3 in a Vite production build, excluding React).
 
 ## Usage
 
