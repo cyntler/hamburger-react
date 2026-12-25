@@ -60,7 +60,7 @@ Yes. Since the creation of these burgers in 2015 a lot of similar ones have appe
 
 It is recommended to have a tap/click area of at least 48x48 pixels. Therefore, padding will be added around the icon to create a surface of exactly this size.
 
-Keyboard interaction is provided with the `enter` key, and the icon element has the recommended accessibility attributes (such as `role`). You can use the `label` property to supply an ARIA label for the icon.
+Keyboard interaction is provided with the `enter` and `space` keys, and the icon element has the recommended accessibility attributes (such as `role`). You can use the `label` property to supply an ARIA label for the icon.
 
 ## Support
 

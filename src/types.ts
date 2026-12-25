@@ -4,6 +4,7 @@ import {
   SetStateAction,
   ReactNode,
   FunctionComponent,
+  HTMLAttributes,
 } from 'react';
 
 export interface CommonBurgerProps {
@@ -41,10 +42,10 @@ export interface RenderOptions {
   barHeight: number;
   barStyles: CSSProperties;
   burgerStyles: CSSProperties;
-  handler: () => void;
+  /** The attributes and event handlers of the element that acts as the button. */
+  buttonProps: HTMLAttributes<HTMLElement>;
   isLeft: boolean;
   isToggled: boolean;
-  label: string | undefined;
   margin: number;
   move: number;
   time: number;

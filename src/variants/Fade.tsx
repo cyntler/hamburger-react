@@ -6,19 +6,7 @@ export const Fade = ((props) => (
   <Burger
     {...props}
     render={(o) => (
-      <div
-        className="hamburger-react"
-        aria-label={o.label}
-        aria-expanded={o.isToggled}
-        data-testid="fade"
-        onClick={props.disabled ? undefined : o.handler}
-        onKeyUp={
-          props.disabled ? undefined : (e) => e.key === 'Enter' && o.handler()
-        }
-        role="button"
-        style={o.burgerStyles}
-        tabIndex={0}
-      >
+      <div {...o.buttonProps} data-testid="fade">
         <div
           style={{
             ...o.barStyles,

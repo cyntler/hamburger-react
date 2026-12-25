@@ -7,19 +7,7 @@ export const Cross = ((props) => (
     {...props}
     lines={2}
     render={(o) => (
-      <div
-        className="hamburger-react"
-        aria-label={o.label}
-        aria-expanded={o.isToggled}
-        data-testid="cross"
-        onClick={props.disabled ? undefined : o.handler}
-        onKeyUp={
-          props.disabled ? undefined : (e) => e.key === 'Enter' && o.handler()
-        }
-        role="button"
-        style={o.burgerStyles}
-        tabIndex={0}
-      >
+      <div {...o.buttonProps} data-testid="cross">
         <div
           data-testid="bar-one"
           style={{

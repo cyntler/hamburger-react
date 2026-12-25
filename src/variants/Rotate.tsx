@@ -8,22 +8,14 @@ export const Rotate = ((props) => (
     lines={2}
     render={(o) => (
       <div
-        className="hamburger-react"
-        aria-label={o.label}
-        aria-expanded={o.isToggled}
+        {...o.buttonProps}
         data-testid="rotate"
-        onClick={props.disabled ? undefined : o.handler}
-        onKeyUp={
-          props.disabled ? undefined : (e) => e.key === 'Enter' && o.handler()
-        }
-        role="button"
         style={{
           ...o.burgerStyles,
           transform: `${
             o.isToggled ? `rotateY(${180 * (o.isLeft ? -1 : 1)}deg)` : 'none'
           }`,
         }}
-        tabIndex={0}
       >
         <div
           style={{

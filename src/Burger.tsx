@@ -1,6 +1,6 @@
 // Node.js can't detect the named exports of older React versions, so use the
 // default export for the hooks.
-import React, { CSSProperties, FunctionComponent } from 'react';
+import React, { CSSProperties, FunctionComponent, HTMLAttributes } from 'react';
 import { BurgerProps } from './types.js';
 
 const AREA = 48;
@@ -100,15 +100,35 @@ export const Burger: FunctionComponent<BurgerProps> = ({
     if (typeof onToggle === 'function') onToggle(!isToggled);
   };
 
+  const buttonProps: HTMLAttributes<HTMLElement> = {
+    className: 'hamburger-react',
+    'aria-disabled': disabled || undefined,
+    'aria-expanded': isToggled,
+    'aria-label': label,
+    role: 'button',
+    style: burgerStyles,
+    tabIndex: 0,
+  };
+
+  if (!disabled) {
+    buttonProps.onClick = handler;
+    buttonProps.onKeyDown = (e) => {
+      // Prevent the page from scrolling, like a native button does.
+      if (e.key === ' ') e.preventDefault();
+    };
+    buttonProps.onKeyUp = (e) => {
+      if (e.key === 'Enter' || e.key === ' ') handler();
+    };
+  }
+
   return render({
     barHeight,
     barStyles,
     burgerStyles,
+    buttonProps,
     easing,
-    handler,
     isLeft: direction === 'left',
     isToggled,
-    label,
     margin,
     move,
     time,

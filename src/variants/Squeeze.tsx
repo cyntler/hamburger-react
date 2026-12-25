@@ -7,19 +7,7 @@ export const Squeeze = ((props) => (
     {...props}
     lines={2}
     render={(o) => (
-      <div
-        className="hamburger-react"
-        aria-label={o.label}
-        aria-expanded={o.isToggled}
-        data-testid="squeeze"
-        onClick={props.disabled ? undefined : o.handler}
-        onKeyUp={
-          props.disabled ? undefined : (e) => e.key === 'Enter' && o.handler()
-        }
-        role="button"
-        style={o.burgerStyles}
-        tabIndex={0}
-      >
+      <div {...o.buttonProps} data-testid="squeeze">
         <div
           data-testid="bar-wrap-one"
           style={{
