@@ -1,2 +1,4 @@
-.cache
-public
+.DS_Store
+/dist
+/node_modules
+/.astro

@@ -1,0 +1,28 @@
+---
+import Heading from "./Heading.astro";
+---
+
+<div class="max-w-xl text-center">
+  <Heading title="Accessibility" />
+  <p class="sm:text-lg leading-loose mb-8 text-left">
+    It is recommended to have a tap/click area of at least <span
+      class="bg-gray-800 px-2 py-1 rounded-sm">48x48</span
+    > pixels. Therefore, padding will be added around the icon to create a surface
+    of exactly this size.
+  </p>
+  <p class="sm:text-lg leading-loose mb-8 text-left">
+    The icon is a native <span class="bg-gray-800 px-2 py-1 rounded-sm"
+      >{"<button>"}</span
+    >, so it works with a keyboard and tells assistive technologies if it is
+    toggled or disabled. Use the <span
+      class="bg-gray-800 px-2 py-1 rounded-sm">label</span
+    > property to supply an ARIA label, and <span
+      class="bg-gray-800 px-2 py-1 rounded-sm whitespace-nowrap"
+      >aria-controls</span
+    > to refer to the <span class="bg-gray-800 px-2 py-1 rounded-sm">id</span> of
+    your menu.
+  </p>
+  <p class="sm:text-lg leading-loose text-left">
+    The animation is turned off for users who prefer reduced motion.
+  </p>
+</div>

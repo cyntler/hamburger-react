@@ -1,12 +1,14 @@
 {
   "compilerOptions": {
-    "declaration": true,
     "esModuleInterop": true,
     "jsx": "react",
-    "moduleResolution": "Node",
-    "outDir": "./dist-types",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "noEmit": true,
+    "skipLibCheck": true,
     "strict": true,
-    "target": "ESNext"
+    "target": "ESNext",
+    "types": ["vitest/globals"]
   },
-  "include": ["src"]
+  "include": ["src", "tests", "vite.config.ts", "vitest.setup.ts"]
 }

@@ -1,15 +1,25 @@
-import { CSSProperties, FunctionComponent, useState, useEffect } from 'react'
-import { BurgerProps } from './'
+// Node.js can't detect the named exports of older React versions, so use the
+// default export for the hooks.
+import React, { CSSProperties, FunctionComponent } from 'react';
+import { BurgerProps, RenderOptions } from './types.js';
+import { useReducedMotion } from './useReducedMotion.js';
 
-const area = 48
+const AREA = 48;
 
-export const Burger = (({
+const wrapStyles: CSSProperties = {
+  left: 0,
+  position: 'absolute',
+  top: 0,
+  width: '100%',
+};
+
+export const Burger: FunctionComponent<BurgerProps> = ({
   color = 'currentColor',
   direction = 'left',
   distance = 'md',
   duration = 0.4,
   easing = 'cubic-bezier(0, 0, 0, 1)',
-  hideOutline = true,
+  hideOutline = false,
   label,
   lines = 3,
   onToggle,
@@ -20,85 +30,123 @@ export const Burger = (({
   toggled,
   disabled = false,
   animateOnMount = false,
+  buttonRef,
+  className,
+  onClick,
+  style,
+  ...rest
 }) => {
-  const [toggledInternal, toggleInternal] = useState(false)
-  const [mounted, setMounted] = useState(false);
+  const [toggledInternal, toggleInternal] = React.useState(false);
+  const [mounted, setMounted] = React.useState(false);
+  const reducedMotion = useReducedMotion();
 
-  useEffect(() => {
+  React.useEffect(() => {
     setMounted(true);
   }, []);
 
-  const width = Math.max(12, Math.min(area, size))
-  const room = Math.round((area - width) / 2)
+  const width = Math.max(12, Math.min(AREA, size));
+  const room = Math.round((AREA - width) / 2);
 
-  const barHeightRaw = width / 12
-  const barHeight = Math.round(barHeightRaw)
+  const barHeightRaw = width / 12;
+  const barHeight = Math.round(barHeightRaw);
 
-  const space = distance === 'lg' ? 0.25 : distance === 'sm' ? 0.75 : 0.5
-  const marginRaw = width / (lines * (space + (lines === 3 ? 1 : 1.25)))
-  const margin = Math.round(marginRaw)
+  const space = distance === 'lg' ? 0.25 : distance === 'sm' ? 0.75 : 0.5;
+  const marginRaw = width / (lines * (space + (lines === 3 ? 1 : 1.25)));
+  const margin = Math.round(marginRaw);
 
-  const height = (barHeight * lines) + margin * (lines - 1)
-  const topOffset = Math.round((area - height) / 2)
+  const height = barHeight * lines + margin * (lines - 1);
+  const topOffset = Math.round((AREA - height) / 2);
 
-  const translate = lines === 3
-    ? distance === 'lg' ? 4.0425 : distance === 'sm' ? 5.1625 : 4.6325
-    : distance === 'lg' ? 6.7875 : distance === 'sm' ? 8.4875 : 7.6675
-  const deviation = ((barHeightRaw - barHeight) + (marginRaw - margin)) / (lines === 3 ? 1 : 2)
-  const move = parseFloat(((width / translate) - (deviation / (4 / 3))).toFixed(2))
-  const time = Math.max(0, duration)
+  const translate =
+    lines === 3
+      ? distance === 'lg'
+        ? 4.0425
+        : distance === 'sm'
+          ? 5.1625
+          : 4.6325
+      : distance === 'lg'
+        ? 6.7875
+        : distance === 'sm'
+          ? 8.4875
+          : 7.6675;
+  const deviation =
+    (barHeightRaw - barHeight + (marginRaw - margin)) / (lines === 3 ? 1 : 2);
+  const move = parseFloat((width / translate - deviation / (4 / 3)).toFixed(2));
+  const time = reducedMotion ? 0 : Math.max(0, duration);
 
   const burgerStyles: CSSProperties = {
+    WebkitTapHighlightColor: 'transparent',
+    appearance: 'none',
+    background: 'none',
+    border: 0,
+    boxSizing: 'border-box',
+    color: 'inherit',
     cursor: disabled ? 'not-allowed' : 'pointer',
-    height: `${area}px`,
+    display: 'block',
+    height: `${AREA}px`,
+    margin: 0,
+    padding: 0,
     position: 'relative',
     transition: `${time}s ${easing}`,
     userSelect: 'none',
-    width: `${area}px`,
-  }
+    width: `${AREA}px`,
+    ...(hideOutline && { outline: 'none' }),
+    ...style,
+  };
 
   const barStyles: CSSProperties = {
     background: color,
     height: `${barHeight}px`,
     left: `${room}px`,
     position: 'absolute',
-  }
-
-  if (hideOutline) {
-    burgerStyles['outline'] = 'none'
-  }
+    width: `${width}px`,
+  };
 
   if (rounded) {
-    barStyles['borderRadius'] = '9em'
+    barStyles['borderRadius'] = '9em';
   }
+
+  const toggleFunction = toggle || toggleInternal;
 
   const getIsToggled = () => {
     const isToggled = toggled !== undefined ? toggled : toggledInternal;
     return animateOnMount && !mounted ? !isToggled : isToggled;
-  }
+  };
 
-  const toggleFunction = toggle || toggleInternal
-  const isToggled = getIsToggled()
+  const isToggled = getIsToggled();
 
-  const handler = () => {
-    toggleFunction(!isToggled)
+  const buttonProps: RenderOptions['buttonProps'] = {
+    type: 'button',
+    'aria-label': label,
+    ...rest,
+    'aria-expanded': isToggled,
+    className: `hamburger-react${className ? ` ${className}` : ''}`,
+    disabled,
+    onClick: (event) => {
+      if (onClick) onClick(event);
+      if (event.defaultPrevented) return;
 
-    if (typeof onToggle === 'function') onToggle(!isToggled)
-  }
+      toggleFunction(!isToggled);
+
+      if (typeof onToggle === 'function') onToggle(!isToggled);
+    },
+    ref: buttonRef,
+    style: burgerStyles,
+  };
 
   return render({
     barHeight,
     barStyles,
     burgerStyles,
+    buttonProps,
     easing,
-    handler,
-    isLeft: (direction === 'left'),
+    isLeft: direction === 'left',
     isToggled,
-    label,
     margin,
     move,
     time,
     topOffset,
     width,
-  })
-}) as FunctionComponent<BurgerProps>
+    wrapStyles,
+  });
+};

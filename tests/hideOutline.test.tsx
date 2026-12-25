@@ -1,15 +1,15 @@
-import React from 'react'
-import Hamburger from '../src'
-import { render, screen } from '@testing-library/react'
+import React from 'react';
+import Hamburger from '../src';
+import { render, screen } from '@testing-library/react';
 
-it('is hidden by default', () => {
-  render(<Hamburger />)
+it(`can be hidden`, () => {
+  render(<Hamburger hideOutline />);
 
-  expect(screen.getByTestId('tilt')).toHaveStyle({ outline: 'none' })
-})
+  expect(screen.getByTestId('tilt')).toHaveStyle({ outlineStyle: 'none' });
+});
 
-it(`can be set to visible`, () => {
-  render(<Hamburger hideOutline={false} />)
+it(`is visible by default`, () => {
+  render(<Hamburger />);
 
-  expect(screen.getByTestId('tilt')).not.toHaveStyle({ outline: 'none' })
-})
+  expect(screen.getByTestId('tilt').style.outline).toBe('');
+});

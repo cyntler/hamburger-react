@@ -1,0 +1,35 @@
+---
+import Heading from "./Heading.astro";
+
+const keyword = (text: string) => `<span class="text-purple-300">${text}</span>`;
+const string = (text: string) => `'<span class="text-green-400">${text}</span>'`;
+const tag = (text: string) => `<span class="text-yellow-400">${text}</span>`;
+const value = (text: string) => `<span class="text-green-400">${text}</span>`;
+
+const code = `${keyword("import")} { useState } ${keyword("from")} ${string("react")};
+${keyword("import")} Hamburger ${keyword("from")} ${string("hamburger-react")};
+
+${keyword("export const")} Menu = () => {
+  ${keyword("const")} [isOpen, setOpen] = <span class="text-blue-300">useState</span>(<span class="text-red-300">false</span>);
+
+  ${keyword("return")} (
+    &lt;&gt;
+      &lt;${tag("Hamburger")}
+        ${keyword("label")}="${value("Show menu")}"
+        ${keyword("toggled")}={${value("isOpen")}}
+        ${keyword("toggle")}={${value("setOpen")}}
+      /&gt;
+      {isOpen && &lt;${tag("nav")}&gt;Your menu&lt;/${tag("nav")}&gt;}
+    &lt;/&gt;
+  );
+};`;
+---
+
+<Heading title="Usage" />
+<pre
+  class="w-full max-w-2xl overflow-x-auto text-sm px-4 sm:px-6 py-4 rounded-md bg-indigo-800 shadow-inner"><code set:html={code} /></pre>
+<p class="sm:text-lg leading-loose text-center mt-8">
+  You don't have to provide your own state: a plain <span
+    class="bg-gray-800 px-2 py-1 rounded-sm whitespace-nowrap">{"<Hamburger />"}</span
+  > keeps track of it by itself.
+</p>
