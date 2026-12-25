@@ -1,8 +1,8 @@
 <p>‌</p>
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/public/preview-dark.gif">
-    <img alt="Preview" src="docs/public/preview.gif" height="96" width="640">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/cyntler/hamburger-react/master/docs/public/preview-dark.gif">
+    <img alt="Preview" src="https://raw.githubusercontent.com/cyntler/hamburger-react/master/docs/public/preview.gif" height="96" width="640">
   </picture>
 </p>
 <p>‌</p>
