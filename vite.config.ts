@@ -22,7 +22,12 @@ export default defineConfig({
     target: 'es2018',
     minify: false,
     lib: { entry: 'src/index.ts', formats: ['es'], fileName: 'index' },
-    rolldownOptions: { external: ['react'] },
+    rolldownOptions: {
+      external: ['react'],
+      // The icons use hooks, so React Server Components have to treat them as
+      // client components.
+      output: { banner: "'use client';" },
+    },
   },
   test: {
     environment: 'jsdom',
