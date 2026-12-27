@@ -14,8 +14,8 @@ and never move a tag, republish or skip a check to get past a failure.
 
 ## 1. Check the starting point
 
-- The working tree is clean, and `master` is equal to `origin/master`.
-- CI on the last commit of `master` has passed.
+- The working tree is clean, and `main` is equal to `origin/main`.
+- CI on the last commit of `main` has passed.
 - Compare the last version on npm (`npm view hamburger-react version`) with the
   last tag and GitHub release. If one is missing, an earlier release wasn't
   finished: tell the user before you continue.
@@ -24,8 +24,8 @@ and never move a tag, republish or skip a check to get past a failure.
 
 Read the actual diff since the last released tag, not only the commit messages:
 
-- `git log <tag>..master` and the merged pull requests.
-- `git diff <tag>..master -- src package.json README.md`.
+- `git log <tag>..main` and the merged pull requests.
+- `git diff <tag>..main -- src package.json README.md`.
 
 Only changes that users of the package notice count for the version:
 
@@ -78,8 +78,8 @@ Skip this step if `package.json` already has the right version.
 
 ## 7. Publish to npm
 
-1. Wait until CI on `master` has passed.
-2. Create an annotated tag on `master` and push only that tag:
+1. Wait until CI on `main` has passed.
+2. Create an annotated tag on `main` and push only that tag:
    `git tag -a v<version> -m <version>` and `git push origin v<version>`.
 3. The tag starts `.github/workflows/release.yml`, which tests the package and
    stages it on npm. Follow the run until it has finished.
