@@ -1,12 +1,10 @@
 import {
   ButtonHTMLAttributes,
   CSSProperties,
-  Dispatch,
   ForwardRefExoticComponent,
   ReactNode,
   Ref,
   RefAttributes,
-  SetStateAction,
 } from 'react';
 
 type ButtonProps = Omit<
@@ -28,16 +26,26 @@ export interface CommonBurgerProps extends ButtonProps {
   easing?: string;
   /** Hides the default browser focus style. Only use this if you provide your own. */
   hideOutline?: boolean;
+  /**
+   * Removes the padding around the icon, so the button is as large as the icon (the `size` prop) instead of 48x48 pixels.
+   * Only use this if you provide a sufficient tap/click area yourself.
+   */
+  hidePadding?: boolean;
   /** An ARIA label to improve accessibility. */
   label?: string;
+  /**
+   * The thickness (not the length) of the icon bars in pixels. Based on the `size` prop by default.
+   * Limited to at least 1 and at most what fits in the icon.
+   */
+  lineWidth?: number;
   /** A callback which receives a single boolean argument, indicating if the icon is toggled. */
   onToggle?: (toggled: boolean) => any;
   /** Specifies if the icon bars should be rounded. */
   rounded?: boolean;
   /** A number between 12 and 48, which sets the size of the icon. */
   size?: number;
-  /** A way to provide your own state action. Has to be used together with a state value (the `toggled` prop). */
-  toggle?: Dispatch<SetStateAction<boolean>>;
+  /** A function which receives the new state, for example a React state setter. Has to be used together with a state value (the `toggled` prop). */
+  toggle?: (toggled: boolean) => void;
   /** A way to provide your own state value. Can be used together with a state action (the `toggle` prop). */
   toggled?: boolean;
   /** Specifies if the hamburger should be disabled. */
