@@ -14,7 +14,8 @@ import Property from "./Property.astro";
       <Property name="toggle" initial="undefined" type="function" margin />
     </div>
     <Hamburger label="Hamburger icon" client:load slot="example" size={34} />
-    A way to provide your own state.
+    A way to provide your own state. The toggle function receives the new state as a
+    boolean.
     <div slot="code">
       <span class="text-purple-300">const</span>
       <span class="text-blue-300">[</span>isOpen<span class="text-blue-300"

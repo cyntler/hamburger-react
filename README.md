@@ -47,24 +47,34 @@ Or without providing your own state:
 
 ## Properties
 
-| Property         | Type             | Default                    | Description                                                                     |
-| ---------------- | ---------------- | -------------------------- | ------------------------------------------------------------------------------- |
-| `toggled`        | `boolean`        |                            | A way to provide your own state value. Can be used together with `toggle`.      |
-| `toggle`         | `function`       |                            | A way to provide your own state action. Has to be used together with `toggled`. |
-| `onToggle`       | `function`       |                            | A callback which receives a boolean, indicating if the icon is toggled.         |
-| `label`          | `string`         |                            | An ARIA label to improve accessibility.                                         |
-| `size`           | `number`         | `32`                       | The size of the icon, between 12 and 48.                                        |
-| `color`          | `string`         | `currentColor`             | The color of the icon bars, accepts any CSS value.                              |
-| `direction`      | `left`, `right`  | `left`                     | The animation direction of the icon.                                            |
-| `distance`       | `sm`, `md`, `lg` | `md`                       | The vertical distance between the lines.                                        |
-| `duration`       | `number`         | `0.4`                      | The duration of the animation in seconds. Use `0` for no animation.             |
-| `easing`         | `string`         | `cubic-bezier(0, 0, 0, 1)` | A `transition-timing-function` CSS value.                                       |
-| `rounded`        | `boolean`        | `false`                    | Specifies if the icon bars should be rounded.                                   |
-| `disabled`       | `boolean`        | `false`                    | Specifies if the button should be disabled.                                     |
-| `animateOnMount` | `boolean`        | `false`                    | Runs the animation on mount, from the opposite state to the actual one.         |
-| `hideOutline`    | `boolean`        | `false`                    | Hides the default browser focus style. Only use this if you provide your own.   |
+| Property         | Type             | Default                    | Description                                                                                                                |
+| ---------------- | ---------------- | -------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `toggled`        | `boolean`        |                            | A way to provide your own state value. Can be used together with `toggle`.                                                 |
+| `toggle`         | `function`       |                            | A way to provide your own state action, which receives the new state as a boolean. Has to be used together with `toggled`. |
+| `onToggle`       | `function`       |                            | A callback which receives a boolean, indicating if the icon is toggled.                                                    |
+| `label`          | `string`         |                            | An ARIA label to improve accessibility.                                                                                    |
+| `size`           | `number`         | `32`                       | The size of the icon, between 12 and 48.                                                                                   |
+| `color`          | `string`         | `currentColor`             | The color of the icon bars, accepts any CSS value.                                                                         |
+| `direction`      | `left`, `right`  | `left`                     | The animation direction of the icon.                                                                                       |
+| `distance`       | `sm`, `md`, `lg` | `md`                       | The vertical distance between the lines.                                                                                   |
+| `duration`       | `number`         | `0.4`                      | The duration of the animation in seconds. Use `0` for no animation.                                                        |
+| `easing`         | `string`         | `cubic-bezier(0, 0, 0, 1)` | A `transition-timing-function` CSS value.                                                                                  |
+| `rounded`        | `boolean`        | `false`                    | Specifies if the icon bars should be rounded.                                                                              |
+| `disabled`       | `boolean`        | `false`                    | Specifies if the button should be disabled.                                                                                |
+| `animateOnMount` | `boolean`        | `false`                    | Runs the animation on mount, from the opposite state to the actual one.                                                    |
+| `hideOutline`    | `boolean`        | `false`                    | Hides the default browser focus style. Only use this if you provide your own.                                              |
 
 A `ref` and all other props, such as `className`, `id` or `aria-controls`, are passed to the `<button>` element.
+
+### Custom toggle function
+
+`toggle` can be any function that receives the new state as a boolean, not only a React state setter:
+
+```jsx
+<Hamburger toggled={isOpen} toggle={(toggled) => dispatch(setMenu(toggled))} />
+```
+
+Use `onClick` if you need the event. Call `event.preventDefault()` in it to keep the icon from toggling.
 
 The available icons are `Cross`, `Fade`, `Pivot`, `Rotate`, `Slant`, `Sling`, `Spin`, `Spiral`, `Squash`, `Squeeze`, `Tilt` (the default export), `Turn` and `Twirl`.
 

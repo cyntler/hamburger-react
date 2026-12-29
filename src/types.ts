@@ -1,12 +1,10 @@
 import {
   ButtonHTMLAttributes,
   CSSProperties,
-  Dispatch,
   ForwardRefExoticComponent,
   ReactNode,
   Ref,
   RefAttributes,
-  SetStateAction,
 } from 'react';
 
 type ButtonProps = Omit<
@@ -36,8 +34,8 @@ export interface CommonBurgerProps extends ButtonProps {
   rounded?: boolean;
   /** A number between 12 and 48, which sets the size of the icon. */
   size?: number;
-  /** A way to provide your own state action. Has to be used together with a state value (the `toggled` prop). */
-  toggle?: Dispatch<SetStateAction<boolean>>;
+  /** A function which receives the new state, for example a React state setter. Has to be used together with a state value (the `toggled` prop). */
+  toggle?: (toggled: boolean) => void;
   /** A way to provide your own state value. Can be used together with a state action (the `toggle` prop). */
   toggled?: boolean;
   /** Specifies if the hamburger should be disabled. */
