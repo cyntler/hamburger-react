@@ -63,6 +63,7 @@ Or without providing your own state:
 | `disabled`       | `boolean`        | `false`                    | Specifies if the button should be disabled.                                                                                |
 | `animateOnMount` | `boolean`        | `false`                    | Runs the animation on mount, from the opposite state to the actual one.                                                    |
 | `hideOutline`    | `boolean`        | `false`                    | Hides the default browser focus style. Only use this if you provide your own.                                              |
+| `hidePadding`    | `boolean`        | `false`                    | Removes the padding around the icon. Only use this if you provide a sufficient tap/click area yourself.                    |
 
 A `ref` and all other props, such as `className`, `id` or `aria-controls`, are passed to the `<button>` element.
 
@@ -75,6 +76,24 @@ A `ref` and all other props, such as `className`, `id` or `aria-controls`, are p
 ```
 
 Use `onClick` if you need the event. Call `event.preventDefault()` in it to keep the icon from toggling.
+
+### Without padding
+
+The button is 48x48 pixels by default, with the icon in the center. With `hidePadding` it is as large as the icon, so that it lines up with the content around it:
+
+```jsx
+<Hamburger hidePadding size={32} className="menu-button" />
+```
+
+You can still keep a tap/click area of 48x48 pixels, without affecting the layout:
+
+```css
+.menu-button::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+}
+```
 
 The available icons are `Cross`, `Fade`, `Pivot`, `Rotate`, `Slant`, `Sling`, `Spin`, `Spiral`, `Squash`, `Squeeze`, `Tilt` (the default export), `Turn` and `Twirl`.
 
@@ -100,6 +119,8 @@ Yes. Since the creation of these burgers in 2015 a lot of similar ones have appe
 ## Accessibility
 
 It is recommended to have a tap/click area of at least 48x48 pixels. Therefore, padding will be added around the icon to create a surface of exactly this size.
+
+Use `hidePadding` to make the button as large as the icon itself. Only do this if you provide a sufficient tap/click area yourself, because a small button is hard to use on touch screens and for people with a motor impairment.
 
 The icon is a native `<button>`, so it works with a keyboard and tells assistive technologies if it is toggled or disabled. Use the `label` property to supply an ARIA label, and `aria-controls` to refer to the `id` of your menu.
 

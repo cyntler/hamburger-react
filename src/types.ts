@@ -26,6 +26,11 @@ export interface CommonBurgerProps extends ButtonProps {
   easing?: string;
   /** Hides the default browser focus style. Only use this if you provide your own. */
   hideOutline?: boolean;
+  /**
+   * Removes the padding around the icon, so the button is as large as the icon (the `size` prop) instead of 48x48 pixels.
+   * Only use this if you provide a sufficient tap/click area yourself.
+   */
+  hidePadding?: boolean;
   /** An ARIA label to improve accessibility. */
   label?: string;
   /** A callback which receives a single boolean argument, indicating if the icon is toggled. */

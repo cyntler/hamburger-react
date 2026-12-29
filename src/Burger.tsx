@@ -20,6 +20,7 @@ export const Burger: FunctionComponent<BurgerProps> = ({
   duration = 0.4,
   easing = 'cubic-bezier(0, 0, 0, 1)',
   hideOutline = false,
+  hidePadding = false,
   label,
   lines = 3,
   onToggle,
@@ -45,7 +46,8 @@ export const Burger: FunctionComponent<BurgerProps> = ({
   }, []);
 
   const width = Math.max(12, Math.min(AREA, size));
-  const room = Math.round((AREA - width) / 2);
+  const area = hidePadding ? width : AREA;
+  const room = Math.round((area - width) / 2);
 
   const barHeightRaw = width / 12;
   const barHeight = Math.round(barHeightRaw);
@@ -55,7 +57,7 @@ export const Burger: FunctionComponent<BurgerProps> = ({
   const margin = Math.round(marginRaw);
 
   const height = barHeight * lines + margin * (lines - 1);
-  const topOffset = Math.round((AREA - height) / 2);
+  const topOffset = Math.round((area - height) / 2);
 
   const translate =
     lines === 3
@@ -83,13 +85,13 @@ export const Burger: FunctionComponent<BurgerProps> = ({
     color: 'inherit',
     cursor: disabled ? 'not-allowed' : 'pointer',
     display: 'block',
-    height: `${AREA}px`,
+    height: `${area}px`,
     margin: 0,
     padding: 0,
     position: 'relative',
     transition: `${time}s ${easing}`,
     userSelect: 'none',
-    width: `${AREA}px`,
+    width: `${area}px`,
     ...(hideOutline && { outline: 'none' }),
     ...style,
   };

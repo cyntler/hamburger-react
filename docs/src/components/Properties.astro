@@ -259,6 +259,24 @@ import Property from "./Property.astro";
       {" />"}
     </div>
   </Example>
+  <Example>
+    <Property name="hidePadding" initial="false" type="boolean" slot="property" />
+    <Hamburger
+      label="Hamburger icon"
+      client:load
+      slot="example"
+      hidePadding
+      size={32}
+    />
+    Removes the padding around the icon, so that the button is as large as the icon.
+    Only use this if you provide a sufficient tap/click area yourself, because a small
+    button is hard to use.
+    <div slot="code">
+      {"<"}<span class="text-yellow-400">Hamburger</span>
+      <span class="text-purple-300">hidePadding</span>
+      {" />"}
+    </div>
+  </Example>
   <Example last>
     <Property
       name="hideOutline"
