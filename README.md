@@ -10,6 +10,10 @@
 <h1 align="center">Animated hamburger menu icons for React</h1>
 </p>
 <p align="center">
+  <a href="https://www.npmjs.com/package/hamburger-react"><img alt="npm version" src="https://img.shields.io/npm/v/hamburger-react?logo=npm"></a>
+  <a href="https://app.netlify.com/projects/hamburger-react/deploys"><img alt="Netlify Status" src="https://api.netlify.com/api/v1/badges/d1ecba15-6c60-44ea-a848-6a54d57f6da2/deploy-status"></a>
+</p>
+<p align="center">
 <a href="https://hamburger-react.netlify.app">Hamburger menu icons</a> for React, with CSS-driven transitions. Created to be as elegant and performant as possible. This means no JavaScript animations, no transitions on non-cheap properties and a small size.
 </p>
 
