@@ -33,6 +33,11 @@ export interface CommonBurgerProps extends ButtonProps {
   hidePadding?: boolean;
   /** An ARIA label to improve accessibility. */
   label?: string;
+  /**
+   * The thickness (not the length) of the icon bars in pixels. Based on the `size` prop by default.
+   * Limited to at least 1 and at most what fits in the icon.
+   */
+  lineWidth?: number;
   /** A callback which receives a single boolean argument, indicating if the icon is toggled. */
   onToggle?: (toggled: boolean) => any;
   /** Specifies if the icon bars should be rounded. */

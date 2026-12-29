@@ -57,6 +57,7 @@ Or without providing your own state:
 | `color`          | `string`         | `currentColor`             | The color of the icon bars, accepts any CSS value.                                                                         |
 | `direction`      | `left`, `right`  | `left`                     | The animation direction of the icon.                                                                                       |
 | `distance`       | `sm`, `md`, `lg` | `md`                       | The vertical distance between the lines.                                                                                   |
+| `lineWidth`      | `number`         |                            | The thickness (not the length) of the lines in pixels. Based on `size` by default, and limited to what fits in the icon.   |
 | `duration`       | `number`         | `0.4`                      | The duration of the animation in seconds. Use `0` for no animation.                                                        |
 | `easing`         | `string`         | `cubic-bezier(0, 0, 0, 1)` | A `transition-timing-function` CSS value.                                                                                  |
 | `rounded`        | `boolean`        | `false`                    | Specifies if the icon bars should be rounded.                                                                              |
@@ -76,6 +77,16 @@ A `ref` and all other props, such as `className`, `id` or `aria-controls`, are p
 ```
 
 Use `onClick` if you need the event. Call `event.preventDefault()` in it to keep the icon from toggling.
+
+### Line thickness
+
+The thickness of the lines is based on `size`. Use `lineWidth` to set it yourself, in pixels:
+
+```jsx
+<Hamburger size={24} lineWidth={3} />
+```
+
+The value is limited to what fits in the icon, so the maximum depends on `size` and `distance`.
 
 ### Without padding
 

@@ -22,6 +22,7 @@ export const Burger: FunctionComponent<BurgerProps> = ({
   hideOutline = false,
   hidePadding = false,
   label,
+  lineWidth,
   lines = 3,
   onToggle,
   render,
@@ -49,12 +50,16 @@ export const Burger: FunctionComponent<BurgerProps> = ({
   const area = hidePadding ? width : AREA;
   const room = Math.round((area - width) / 2);
 
-  const barHeightRaw = width / 12;
-  const barHeight = Math.round(barHeightRaw);
-
   const space = distance === 'lg' ? 0.25 : distance === 'sm' ? 0.75 : 0.5;
   const marginRaw = width / (lines * (space + (lines === 3 ? 1 : 1.25)));
   const margin = Math.round(marginRaw);
+
+  const barHeightRaw = width / 12;
+  const barHeightMax = Math.floor((width - margin * (lines - 1)) / lines);
+  const barHeight =
+    lineWidth === undefined
+      ? Math.round(barHeightRaw)
+      : Math.max(1, Math.min(barHeightMax, lineWidth));
 
   const height = barHeight * lines + margin * (lines - 1);
   const topOffset = Math.round((area - height) / 2);
@@ -73,7 +78,11 @@ export const Burger: FunctionComponent<BurgerProps> = ({
           : 7.6675;
   const deviation =
     (barHeightRaw - barHeight + (marginRaw - margin)) / (lines === 3 ? 1 : 2);
-  const move = parseFloat((width / translate - deviation / (4 / 3)).toFixed(2));
+  const moveRaw =
+    lineWidth === undefined
+      ? width / translate - deviation / (4 / 3)
+      : (barHeight + margin) / (Math.SQRT2 * (lines === 3 ? 1 : 2));
+  const move = parseFloat(moveRaw.toFixed(2));
   const time = reducedMotion ? 0 : Math.max(0, duration);
 
   const burgerStyles: CSSProperties = {

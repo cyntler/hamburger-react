@@ -105,6 +105,24 @@ import Property from "./Property.astro";
     </div>
   </Example>
   <Example>
+    <Property name="lineWidth" initial="undefined" type="number" slot="property" />
+    <Hamburger
+      label="Hamburger icon"
+      client:load
+      slot="example"
+      lineWidth={5}
+      size={36}
+    />
+    The thickness (not the length) of the lines in pixels. Based on the size by default,
+    and limited to what fits in the icon.
+    <div slot="code">
+      {"<"}<span class="text-yellow-400">Hamburger</span>
+      <span class="text-purple-300">lineWidth</span>={"{"}<span class="text-green-400"
+        >5</span
+      >{"} />"}
+    </div>
+  </Example>
+  <Example>
     <Property
       name="color"
       initial="currentColor"
